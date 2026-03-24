@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVision | Urban Strategy Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a4314;
+            --accent: #00d1b2;
+            --bg-light: #f4f7f4;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-main); overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Navigation Responsive Menu */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; z-index: 2000; border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+        .logo { font-weight: 800; font-size: 1.6rem; color: var(--primary); letter-spacing: -1px; cursor: pointer; }
+
+        /* Desktop Menu */
+        .nav-desktop { display: flex; gap: 25px; }
+        .nav-desktop a { 
+            text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.95rem;
+            transition: 0.3s; position: relative; padding: 5px 0;
+        }
+        .nav-desktop a:hover { color: var(--primary); }
+        .nav-desktop a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--accent); transition: 0.3s;
+        }
+        .nav-desktop a:hover::after { width: 100%; }
+
+        /* Mobile Burger */
+        .burger { display: none; cursor: pointer; z-index: 2100; }
+        .burger div { width: 25px; height: 2px; background: var(--primary); margin: 6px; transition: 0.3s; }
+
+        .menu-mobile {
+            position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+            background: var(--primary); z-index: 2050; transition: 0.5s ease-in-out;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .menu-mobile.active { right: 0; }
+        .menu-mobile a { color: white; text-decoration: none; font-size: 1.5rem; margin: 15px 0; font-weight: 700; }
+
+        /* Hero Section - Tiniqroq dizayn */
+        .hero {
+            height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; position: relative;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .hero-content { z-index: 10; padding: 20px; max-width: 900px; }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); font-weight: 800; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.3rem; margin-top: 20px; font-weight: 400; text-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+
+        /* Content Blanks */
+        .content-container { max-width: 1000px; margin: -80px auto 100px; position: relative; z-index: 100; padding: 0 20px; }
+        
+        .blank-card {
+            background: var(--white); border-radius: 40px; padding: 70px;
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.12);
+            display: none; animation: slideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .blank-card.active { display: block; }
+
+        .person-header { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+        .tag-id { background: var(--primary); color: white; padding: 5px 15px; border-radius: 8px; font-weight: 800; font-size: 0.9rem; }
+        
+        h2 { font-size: 2.8rem; color: var(--primary); margin-bottom: 25px; letter-spacing: -1.5px; line-height: 1.1; }
+        h3 { font-size: 1.5rem; margin: 30px 0 15px; color: var(--text-main); font-weight: 700; }
+        p { font-size: 1.15rem; line-height: 1.8; color: #475569; margin-bottom: 20px; }
+        
+        .feature-box { background: #fdfdfd; padding: 25px; border-radius: 20px; border: 1px solid #edf2f7; margin: 20px 0; display: flex; gap: 15px; align-items: flex-start; }
+        .muted-text { color: var(--text-muted); font-size: 1rem; font-style: italic; border-top: 1px solid #f1f1f1; padding-top: 15px; }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .nav-desktop { display: none; }
+            .burger { display: block; }
+            .blank-card { padding: 40px 25px; }
+        }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(60px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        footer { text-align: center; padding: 50px 20px; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo" onclick="showBlank('home')">ECOVISION</div>
+    
+    <div class="nav-desktop">
+        <a href="#" onclick="showBlank('home')">Overview</a>
+        <a href="#" onclick="showBlank('p1')">Context</a>
+        <a href="#" onclick="showBlank('p2')">Vision</a>
+        <a href="#" onclick="showBlank('p3')">Strategy</a>
+        <a href="#" onclick="showBlank('p4')">Community</a>
+        <a href="#" onclick="showBlank('p5')">Execution</a>
+    </div>
+
+    <div class="burger" onclick="toggleMenu()">
+        <div class="line1"></div>
+        <div class="line2"></div>
+        <div class="line3"></div>
+    </div>
+</nav>
+
+<div class="menu-mobile">
+    <a href="#" onclick="showBlank('home')">Home Overview</a>
+    <a href="#" onclick="showBlank('p1')">1. Urban Context</a>
+    <a href="#" onclick="showBlank('p2')">2. Our Vision</a>
+    <a href="#" onclick="showBlank('p3')">3. Strategic Goals</a>
+    <a href="#" onclick="showBlank('p4')">4. Community Focus</a>
+    <a href="#" onclick="showBlank('p5')">5. Implementation</a>
+</div>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1 data-aos="fade-up">A Greener Uzbekistan</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Building resilient, sustainable, and high-quality urban spaces for the 21st century.</p>
+    </div>
+</div>
+
+<div class="content-container">
+    
+    <div id="blank-home" class="blank-card active">
+        <h2>General Overview</h2>
+        <p>Urban life in Uzbekistan is evolving. With rapid growth comes the need for smarter planning. Our project aims to solve the core issues of transport, housing, and pollution through a collaborative approach.</p>
+        <div class="feature-box">
+            <div><strong>Research Focus:</strong> We analyzed the specific demographics of Tashkent to ensure our solutions are culturally and economically viable.</div>
+        </div>
+        <p class="muted-text">Navigate through the specialist sections above to explore the full data-driven strategy.</p>
+    </div>
+
+    <div id="blank-p1" class="blank-card">
+        <div class="person-header"><div class="tag-id">Person 1</div> <strong>Introduction & Context</strong></div>
+        <h2>Analyzing the Urban Landscape</h2>
+        <h3>Population Growth</h3>
+        <p>Uzbekistan is witnessing a historic demographic shift. Tashkent is expanding at a rate that traditional infrastructure can no longer sustain. We must transition from old "sprawl" models to compact, multi-use urban centers.</p>
+        <h3>Transportation & Infrastructure</h3>
+        <p>Traffic congestion isn't just an inconvenience; it's an economic drain. Current public transit only covers a fraction of new residential sectors, forcing thousands of residents to rely on private, high-emission vehicles.</p>
+        <div class="feature-box">
+            <p><strong>Example:</strong> In peak hours, travel time in central Tashkent has increased by 45% compared to five years ago, leading to significantly higher carbon footprints per citizen.</p>
+        </div>
+        <p class="muted-text">Reference: Based on 2025 regional growth surveys and urban density mapping.</p>
+    </div>
+
+    <div id="blank-p2" class="blank-card">
+        <div class="person-header"><div class="tag-id">Person 2</div> <strong>Vision Statement</strong></div>
+        <h2>Our Strategic Vision</h2>
+        <p style="font-size: 1.8rem; font-weight: 300; line-height: 1.5; color: var(--primary); font-style: italic; border-left: 4px solid var(--accent); padding-left: 25px;">
+            “We envision a modern Uzbekistan where green spaces aren't just an addition, but the core of the city. A future where every resident breathes clean air and enjoys equal access to efficient, world-class transportation.”
+        </p>
+        <p style="margin-top: 30px;">This vision is built on three pillars: <strong>Sustainability</strong>, <strong>Accessibility</strong>, and <strong>Quality of Life</strong>. We aren't just fixing roads; we are redesigning how people experience their daily lives.</p>
+        <p class="muted-text">Philosophy: Designing for the people, with the environment as our guide.</p>
+    </div>
+
+    <div id="blank-p3" class="blank-card">
+        <div class="person-header"><div class="tag-id">Person 3</div> <strong>Goals & Strategies</strong></div>
+        <h2>Targeted Strategies</h2>
+        <h3>1. Modern Mobility</h3>
+        <p>Our primary goal is to double the reach of the Tashkent Metro and introduce dedicated high-speed electric bus lanes. We aim to make public transport the preferred choice over private cars.</p>
+        <h3>2. Pollution Reduction</h3>
+        <p>Implementation of "Low Emission Zones" where only electric vehicles are permitted, and mandatory green roofing for all new industrial developments.</p>
+        <div class="feature-box">
+            <p><strong>Strategy:</strong> Integrating 150km of new, protected cycling paths that connect mahallas directly to business districts.</p>
+        </div>
+        <p class="muted-text">Target: 40% reduction in city center CO2 levels by the year 2033.</p>
+    </div>
+
+    <div id="blank-p4" class="blank-card">
+        <div class="person-header"><div class="tag-id">Person 4</div> <strong>Community & Culture</strong></div>
+        <h2>Society & Environment</h2>
+        <h3>Community Engagement</h3>
+        <p>Sustainable planning only works if the people support it. We propose a neighborhood-led (Mahalla) consultation process where residents decide the placement of parks and community centers.</p>
+        <h3>Adapting to Local Culture</h3>
+        <p>Uzbekistan has a deep culture of private land and car ownership. Our strategy slowly shifts this by creating "Shared Social Hubs" that offer more comfort than private spaces, making public living more attractive.</p>
+        <div class="feature-box">
+            <p><strong>Solutions:</strong> Solar-powered cooling stations in public parks to address rising temperatures during summer months.</p>
+        </div>
+        <p class="muted-text">Goal: Preserving the Uzbek sense of community while modernizing shared infrastructure.</p>
+    </div>
+
+    <div id="blank-p5" class="blank-card">
+        <div class="person-header"><div class="tag-id">Person 5</div> <strong>Implementation</strong></div>
+        <h2>Execution & Monitoring</h2>
+        <h3>15-Year Implementation Roadmap</h3>
+        <p>In the first 3 years, we focus on "Quick Wins": better bike lanes, improved bus frequency, and pilot green zones. The 10-year mark will see the full integration of solar grids and smart waste systems.</p>
+        <h3>Responsibility & Oversight</h3>
+        <p>Success requires a partnership. The government provides the funding and policy, while citizens must adopt energy-saving habits and support new recycling programs.</p>
+        <div class="feature-box">
+            <p><strong>Monitoring:</strong> Annual air quality audits and transparent budget reports shared via a public mobile application.</p>
+        </div>
+        <p class="muted-text">Reach us: info@cityplan.uz | Official Portal: www.sustainable-city.uz</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 EcoVision Group Project | Sustainable Urban Development Portal</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+
+    function toggleMenu() {
+        document.querySelector('.menu-mobile').classList.toggle('active');
+        document.querySelector('.burger').classList.toggle('toggle');
+    }
+
+    function showBlank(id) {
+        document.querySelectorAll('.blank-card').forEach(card => card.classList.remove('active'));
+        document.getElementById('blank-' + id).classList.add('active');
+        
+        // Agar mobile menu ochiq bo'lsa yopish
+        const menuMobile = document.querySelector('.menu-mobile');
+        if (menuMobile.classList.contains('active')) {
+            toggleMenu();
+        }
+
+        // Cardga silliq scroll qilish
+        window.scrollTo({
+            top: document.querySelector('.hero').offsetHeight - 80,
+            behavior: 'smooth'
+        });
+    }
+</script>
+</body>
+</html>
